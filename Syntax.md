@@ -137,7 +137,7 @@ Here's a trivial example:
 
 Add a new method to a hooked class or subclass by adding this directive above the method definition. signature is the Objective-C type encoding for the new method; if it is omitted, one will be generated.
 
-Must be inside a [%hook](#%hook) or [%group](#%group) block.
+Must be inside a [%hook](#hook) or [%group](#group) block.
 
 Here's a common example:
 
@@ -154,9 +154,9 @@ Here's a common example:
 %subclass Classname: Superclass <Protocol list>
 ```
 
-Subclass block - the class is created at runtime and populated with methods. ivars are not yet supported (use associated objects). The [%new](#%new) specifier is needed for a method that doesn't exist in the superclass. To instantiate an object of the new class, you can use the [%c](#%c) operator.
+Subclass block - the class is created at runtime and populated with methods. ivars are not yet supported (use associated objects). The [%new](#new) specifier is needed for a method that doesn't exist in the superclass. To instantiate an object of the new class, you can use the [%c](#c) operator.
 
-Can be inside a [%group](#%group) block.
+Can be inside a [%group](#group) block.
 
 Here's an example:
 
@@ -195,9 +195,9 @@ Here's an example:
 %property (nonatomic|assign|retain|copy|weak|strong|getter|setter) Type name;
 ```
 
-Add a property to a [%subclass](#%subclass) just like you would with @property to a normal Objective-C subclass as well as adding new properties to existing classes within [%hook]($%hook).
+Add a property to a [%subclass](#subclass) just like you would with @property to a normal Objective-C subclass as well as adding new properties to existing classes within [%hook]($%hook).
 
-Must be inside a [%subclass](#%subclass) or [%hook]($%hook) block.
+Must be inside a [%subclass](#subclass) or [%hook]($%hook) block.
 
 ### %end
 
@@ -219,7 +219,7 @@ The directives in this category should only exist within a function block.
 %init(Group[, [+|-]<class>=<expr>, …]);
 ```
 
-Initialize a group (or the default group). Passing no group name will initialize "_ungrouped", and passing `class=expr` arguments will substitute the given expressions for those classes at initialization time. The `+` sigil (as in class methods in Objective-C) can be prepended to the classname to substitute an expression for the metaclass. If not specified, the sigil defaults to `-`, to substitute the class itself. If not specified, the metaclass is derived from the class. The class name replacement is specially useful for classes that contain characters that can't be used as the class name token for the [%hook](#%hook) directive, such as spaces and dots.
+Initialize a group (or the default group). Passing no group name will initialize "_ungrouped", and passing `class=expr` arguments will substitute the given expressions for those classes at initialization time. The `+` sigil (as in class methods in Objective-C) can be prepended to the classname to substitute an expression for the metaclass. If not specified, the sigil defaults to `-`, to substitute the class itself. If not specified, the metaclass is derived from the class. The class name replacement is specially useful for classes that contain characters that can't be used as the class name token for the [%hook](#hook) directive, such as spaces and dots.
 
 Example:
 
@@ -250,7 +250,7 @@ Evaluates to Class at runtime. If the `+` sigil is specified, it evaluates to Me
 %orig(args, …)
 ```
 
-Call the original hooked method. Doesn't function in a [%new](#%new)'d method. Works in subclasses, strangely enough, because MobileSubstrate will generate a supercall closure at hook time. (If the hooked method doesn't exist in the class we're hooking, it creates a stub that just calls the superclass implementation.) args is passed to the original function - don't include self and _cmd, Logos does this for you.
+Call the original hooked method. Doesn't function in a [%new](#new)'d method. Works in subclasses, strangely enough, because MobileSubstrate will generate a super-call closure at hook time. (If the hooked method doesn't exist in the class we're hooking, it creates a stub that just calls the superclass implementation.) args is passed to the original function - don't include self and _cmd, Logos does this for you.
 
 ### %log
 
