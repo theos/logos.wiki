@@ -2,11 +2,11 @@ Logos is a component of the Theos development suite that allows method hooking c
 
 ## Top Level
 
-The directives in this category should not exist within a group/hook/subclass block.
+The directives in this category should not exist within a group/hook/subclass block. An exception is [%hookf]($%hookf) which can exist in a [%group]($%group) block.
 
 ### %config
 
-```c
+```logos
 %config(Key=Value);
 ```
 
@@ -25,13 +25,13 @@ Set a logos configuration flag.
 
 ### %hookf
 
-```c
+```logos
 %hookf(rtype, symbolName, args...) { /* body */ }
 ```
 
 Generate a function hook for the function named `symbolName`. If the name is passed as a literal string then the function will be dynamically looked up.
 
-```c
+```logos
 // Given the function prototype
 FILE *fopen(const char *path, const char *mode);
 // The hook is thus made
@@ -55,19 +55,19 @@ FILE *fopen(const char *path, const char *mode);
 
 ### %ctor
 
-```c
+```logos
 %ctor { /* body */ }
 ```
 
-Generate an anonymous constructor (of default priority). The code in the body of these functions are executed as soon as the binary is loaded into memory. Code may reference `argc`, `argv`, and `envp`, as they would be in a `main` function.
+Generate an anonymous constructor (of default priority). This function is executed after the binary is loaded into memory. `argc`, `argv`, and `envp` are implicit arguments so they can be used as they would be in a `main` function.
 
 ### %dtor
 
-```c
+```logos
 %dtor { /* body */ }
 ```
 
-Generate an anonymous deconstructor (of default priority). The code in the body of these functions are executed right before the binary will exit. Code may reference `argc`, `argv`, and `envp`, as they would be in a `main` function. 
+Generate an anonymous deconstructor (of default priority). This function is executed before the binary is unloaded from memory. `argc`, `argv`, and `envp` are implicit arguments so they can be used as they would be in a `main` function. 
 
 ## Block level
 
@@ -75,17 +75,17 @@ The directives in this category open a block of code which must be closed by an 
 
 ### %group
 
-```
+```logos
 %group Groupname
 ```
 
 Begin a hook group (for conditional initialization or code organization) with the name `Groupname`. All ungrouped hooks are in the implicit "_ungrouped" group.
 
-Cannot be inside another %group block.
+Cannot be inside another [%group]($%group) block.
 
 Grouping can be used to manage backwards compatibility with older code:
 
-```c
+```logos
 %group iOS8
 %hook IOS8_SPECIFIC_CLASS
     // your code here
@@ -109,17 +109,17 @@ Grouping can be used to manage backwards compatibility with older code:
 
 ### %hook
 
-```
+```logos
 %hook Classname
 ```
 
 Open a hook block for the class named Classname.
 
-Can be inside a %group block.
+Can be inside a [%group]($%group) block.
 
 Here's a trivial example:
 
-```objc
+```logos
 %hook SBApplicationController
 - (void)uninstallApplication:(SBApplication *)application {
     NSLog(@"Hey, we're hooking uninstallApplication:!");
@@ -130,7 +130,7 @@ Here's a trivial example:
 
 ### %new
 
-```
+```logos
 %new
 %new(signature)
 ```
@@ -141,7 +141,7 @@ Must be inside a [%hook](#hook) or [%group](#group) block.
 
 Here's a common example:
 
-```objc
+```logos
 %new
 - (void)handleTapGesture:(UITapGestureRecognizer *)gestureRecognizer {
     NSLog(@"Recieved tap: %@", gestureRecognizer);
@@ -150,7 +150,7 @@ Here's a common example:
 
 ### %subclass
 
-```
+```logos
 %subclass Classname: Superclass <Protocol list>
 ```
 
@@ -160,7 +160,7 @@ Can be inside a [%group](#group) block.
 
 Here's an example:
 
-```objc
+```logos
 %subclass MyObject : NSObject
 
 - (id)init {
@@ -191,7 +191,7 @@ Here's an example:
 
 ### %property
 
-```objc
+```logos
 %property (nonatomic|assign|retain|copy|weak|strong|getter|setter) Type name;
 ```
 
@@ -201,7 +201,7 @@ Must be inside a [%subclass](#subclass) or [%hook]($%hook) block.
 
 ### %end
 
-```
+```logos
 %end
 ```
 
@@ -213,7 +213,7 @@ The directives in this category should only exist within a function block.
 
 ### %init
 
-```objc
+```logos
 %init;
 %init([<class>=<expr>, …]);
 %init(Group[, [+|-]<class>=<expr>, …]);
@@ -223,7 +223,7 @@ Initialize a group (or the default group). Passing no group name will initialize
 
 Example:
 
-```objc
+```logos
 %hook SomeClass
 - (id)init {
     return %orig;
@@ -237,26 +237,26 @@ Example:
 
 ### %c
 
-```objc
+```logos
 %c([+|-]Class)
 ```
 
-Evaluates to Class at runtime. If the `+` sigil is specified, it evaluates to MetaClass instead of Class. If not specified, the sigil defaults to `-`, evaluating to Class.
+Evaluates to `Class` at runtime. If the `+` sigil is specified, it evaluates to MetaClass instead of Class. If not specified, the sigil defaults to `-`, evaluating to Class.
 
 ### %orig
 
-```c
+```logos
 %orig
 %orig(args, …)
 ```
 
-Call the original hooked method. Doesn't function in a [%new](#new)'d method. Works in subclasses, strangely enough, because MobileSubstrate will generate a super-call closure at hook time. (If the hooked method doesn't exist in the class we're hooking, it creates a stub that just calls the superclass implementation.) args is passed to the original function - don't include self and _cmd, Logos does this for you.
+Call the original hooked method. Doesn't function in a [%new](#new)'d method. Works in subclasses, strangely enough, because MobileSubstrate will generate a super-call closure at hook time. (If the hooked method doesn't exist in the class we're hooking, it creates a stub that just calls the superclass implementation.) `args` is passed to the original function - don't include `self` and `_cmd`, Logos does this for you.
 
 ### %log
 
-```c
+```logos
 %log;
 %log([(<type>)<expr>, …]);
 ```
 
-Dump the method arguments to syslog. Typed arguments included in %log will be logged as well.
+Dump the method arguments to syslog. Typed arguments included in `%log` will be logged as well.
