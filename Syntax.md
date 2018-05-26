@@ -15,12 +15,38 @@ Set a logos configuration flag.
 #### Configuration Flags
 
 <table>
-<tr><th> Key </th><th> Values</th><th> Notes</th></tr>
-<tr><td rowspan="2"> generator </td><td> MobileSubstrate </td><td> generate code that uses <a href="http://www.cydiasubstrate.com/" title="MobileSubstrate">MobileSubstrate</a> for hooking.</td></tr>
-<tr> <td> internal </td> <td> generate code that uses only internal Objective-C runtime methods for hooking. </td></tr>
-<tr><td rowspan="3"> warnings </td>
-<td> none </td><td> suppress all warnings </td></tr><tr><td> default </td><td> non-fatal warnings </td></tr><tr><td> error </td><td> make all warnings fatal </td></tr>
-<tr><td rowspan="2"> dump </td><td> yaml </td><td> dump the internal parse tree in YAML format </td></tr>
+	<tr>
+		<th>Key</th>
+		<th>Values</th>
+		<th>Notes</th>
+	</tr>
+	<tr>
+		<td rowspan="2">generator</td>
+		<td>MobileSubstrate</td>
+		<td>generate code that uses<a href="http://www.cydiasubstrate.com/" title="MobileSubstrate">MobileSubstrate</a>for hooking.</td>
+	</tr>
+	<tr>
+		<td>internal</td>
+		<td>generate code that uses only internal Objective-C runtime methods for hooking.</td>
+	</tr>
+	<tr>
+		<td rowspan="3">warnings</td>
+		<td>none</td>
+		<td>suppress all warnings</td>
+	</tr>
+	<tr>
+		<td>default</td>
+		<td>non-fatal warnings</td>
+	</tr>
+	<tr>
+		<td>error</td>
+		<td>make all warnings fatal</td>
+	</tr>
+	<tr>
+		<td>dump</td>
+		<td>yaml</td>
+		<td>dump the internal parse tree in YAML format</td>
+	</tr>
 </table>
 
 ### %hookf
