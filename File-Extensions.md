@@ -13,7 +13,7 @@
 	</tr>
 	<tr>
 		<td>xi</td>
-		<td>will be preprocessed as first, then Logos will process the result, and then it will be compiled as Objective-C.</td>
+		<td>will be preprocessed first, then Logos will process the result, and then it will be compiled as Objective-C.</td>
 	</tr>
 	<tr>
 		<td>xmi</td>
