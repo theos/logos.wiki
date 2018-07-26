@@ -2,7 +2,7 @@ Logos is a component of the Theos development suite that allows method hooking c
 
 ## Top Level
 
-The directives in this category should not exist within a group/hook/subclass block. An exception is [%hookf]($%hookf) which can exist in a [%group]($%group) block.
+The directives in this category should not exist within a group/hook/subclass block. An exception is [%hookf](#hookf) which can exist in a [%group](#group) block.
 
 ### %config
 
@@ -23,7 +23,7 @@ Set a logos configuration flag.
 	<tr>
 		<td rowspan="2">generator</td>
 		<td>MobileSubstrate</td>
-		<td>generate code that uses<a href="http://www.cydiasubstrate.com/" title="MobileSubstrate">MobileSubstrate</a>for hooking.</td>
+		<td>generate code that uses <a href="http://www.cydiasubstrate.com/" title="MobileSubstrate">MobileSubstrate</a> for hooking.</td>
 	</tr>
 	<tr>
 		<td>internal</td>
@@ -107,7 +107,7 @@ The directives in this category open a block of code which must be closed by an 
 
 Begin a hook group (for conditional initialization or code organization) with the name `Groupname`. All ungrouped hooks are in the implicit "_ungrouped" group.
 
-Cannot be inside another [%group]($%group) block.
+Cannot be inside another [%group](#group) block.
 
 Grouping can be used to manage backwards compatibility with older code:
 
@@ -141,7 +141,7 @@ Grouping can be used to manage backwards compatibility with older code:
 
 Open a hook block for the class named Classname.
 
-Can be inside a [%group]($%group) block.
+Can be inside a [%group](#group) block.
 
 Here's a trivial example:
 
@@ -221,9 +221,9 @@ Here's an example:
 %property (nonatomic|assign|retain|copy|weak|strong|getter|setter) Type name;
 ```
 
-Add a property to a [%subclass](#subclass) just like you would with @property to a normal Objective-C subclass as well as adding new properties to existing classes within [%hook]($%hook).
+Add a property to a [%subclass](#subclass) just like you would with @property to a normal Objective-C subclass as well as adding new properties to existing classes within [%hook](#hook).
 
-Must be inside a [%subclass](#subclass) or [%hook]($%hook) block.
+Must be inside a [%subclass](#subclass) or [%hook](#hook) block.
 
 ### %end
 
