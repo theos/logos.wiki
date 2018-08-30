@@ -55,11 +55,12 @@ Set a logos configuration flag.
 %hookf(rtype, symbolName, args...) { /* body */ }
 ```
 
-Generate a function hook for the function named `symbolName`. If the name is passed as a literal string then the function will be dynamically looked up.
+Generate a function hook for the function named `symbolName`. Use a string literal in place of `symbolName` if the symbol should be dynamically looked up.
 
 ```logos
-// Given the function prototype
+// Given the function prototype (only add it yourself if it's not declared in an included/imported header)
 FILE *fopen(const char *path, const char *mode);
+
 // The hook is thus made
 %hookf(FILE *, fopen, const char *path, const char *mode) {
     puts("Hey, we're hooking fopen to deny relative paths!");
