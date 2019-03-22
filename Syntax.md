@@ -140,7 +140,7 @@ Grouping can be used to manage backwards compatibility with older code:
 %hook Classname
 ```
 
-Open a hook block for the class named Classname.
+Open a hook block for the class named `Classname`.
 
 Can be inside a [%group](#group) block.
 
@@ -188,7 +188,7 @@ Can be inside a [%group](#group) block.
 Here's an example:
 
 ```logos
-%subclass MyObject : NSObject
+%subclass Classname : NSObject
 
 %property (nonatomic, retain) NSString * someValue;
 
@@ -202,7 +202,7 @@ Here's an example:
 %end
 
 %ctor {
-    MyObject *myObject = [[%c(MyObject) alloc] init];
+    Classname *myObject = [[%c(Classname) alloc] init];
     NSLog(@"myObject: %@", [myObject someValue]);
 }
 ```
@@ -242,14 +242,14 @@ Initialize a group (or the default group). Passing no group name will initialize
 Example:
 
 ```logos
-%hook SomeClass
+%hook Classname
 - (id)init {
     return %orig;
 }
 %end
 
 %ctor {
-    %init(SomeClass=objc_getClass("class with spaces in the name"));
+    %init(Classname=objc_getClass("class with spaces in the name"));
 }
 ```
 
@@ -268,7 +268,51 @@ Evaluates to `Class` at runtime. If the `+` sigil is specified, it evaluates to 
 %orig(args, …)
 ```
 
-Call the original hooked method. Doesn't function in a [%new](#new)'d method. Works in subclasses, strangely enough, because MobileSubstrate will generate a super-call closure at hook time. (If the hooked method doesn't exist in the class we're hooking, it creates a stub that just calls the superclass implementation.) `args` is passed to the original function - don't include `self` and `_cmd`, Logos does this for you.
+Call the original hooked method. Doesn't work in a [%new](#new)'d method. Works in subclasses, strangely enough, because MobileSubstrate will generate a super-call closure at hook time. (If the hooked method doesn't exist in the class we're hooking, it creates a stub that just calls the superclass implementation.) `args` is passed to the original function - don't include `self` and `_cmd`, Logos does this for you.
+
+#### &%orig
+
+```logos
+&%orig
+```
+
+Get a pointer to the original function or method. Return type is `void (*)(id, SEL[, arg types])`
+
+Examples:
+
+```logos
+// Call from outside hooked method:
+void (*orig_Classname_start)(id, SEL) = nil;
+
+void doStuff(id self, SEL _cmd) {
+    if (self && orig_Classname_start) {
+        orig_Classname_start(self, _cmd);
+    }
+}
+
+%hook Classname
+- (void)start {
+    %orig;
+    orig_Classname_start = &%orig;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 1 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        doStuff(self, _cmd);
+    });
+}
+%end
+
+// Call with another object
+%hook Classname
+- (int)add:(int)a to:(int)b {
+    int (*_orig)(id, SEL, int, int) = &%orig;
+    Classname * myObject = [Classname new];
+    int r = _orig(myObject, _cmd, 1, 2);
+    [myObject release];
+    return r;
+}
+%end
+```
+
+Real world example at [PreferenceLoader](https://github.com/DHowett/preferenceloader/blob/master/prefs.xm#L237-L263)
 
 ### %log
 
