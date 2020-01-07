@@ -8,7 +8,7 @@ An exception is [%hookf](#hookf) which can exist in a [%group](#group) block.
 ### %config
 
 ```logos
-%config(Key=Value);
+%config(Key=Value)
 ```
 
 Set a logos configuration flag.
@@ -304,7 +304,7 @@ Example:
 %end
 
 %ctor {
-	%init(ClassName=objc_getClass("class with spaces in the name"));
+	%init(ClassName=objc_getClass("SwiftApp.ClassName"));
 }
 ```
 
