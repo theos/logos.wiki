@@ -63,14 +63,9 @@ Example:
 	/* body */
 }
 ```
-```logos
-%hookf(return type, "functionName", arguments list...) {
-	/* body */
-}
-```
 
 Generate a function hook for the function named `functionName`.
-Use a string literal in place of `functionName` if the symbol should be dynamically looked up.
+Set `functionName` in `%init` to an expression if the symbol should be dynamically looked up.
 
 Example:
 
@@ -89,11 +84,14 @@ FILE *fopen(const char *path, const char *mode);
 }
 
 // functions can also be looked up at runtime, if, for example, the function is in a private framework
-%hookf(BOOL, "_MGGetBoolAnswer", CFStringRef string) {
+%hookf(BOOL, MGGetBoolAnswer, CFStringRef string) {
 	if (CFEqual(string, CFSTR("StarkCapability"))) {
 		return YES;
 	}
 	return %orig;
+}
+%ctor() {
+	%init(MGGetBoolAnswer = MSFindSymbol(NULL, "_MGGetBoolAnswer"));
 }
 ```
 
